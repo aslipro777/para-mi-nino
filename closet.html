@@ -64,7 +64,16 @@ nav{display:flex;gap:8px;overflow:auto;padding:17px 0 14px}
 .trend-note{background:#fff6fa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#947487;font-size:11px;line-height:1.5;margin:0 0 14px}
 @media(max-width:700px){.section-head{align-items:flex-start;flex-direction:column}.section-head .actions{width:100%}.style-select{flex:1;max-width:none}.cutout-modal{padding:14px}}
 
+
+.avatar3d-panel{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fff8fb,#f8e9f0);padding:14px}
+.avatar3d-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#965774;margin-bottom:10px}
+#avatar3dCanvas{display:block;width:100%;height:430px;border-radius:14px;background:radial-gradient(ellipse at 50% 35%,#fff 0,#fff7fb 65%,#f4dce7 100%);touch-action:pan-y}
+.avatar3d-note{font-size:11px;color:#a88b9a;line-height:1.5;text-align:center;margin-top:8px}
+.avatar3d-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.avatar3d-controls button{border:1px solid var(--line);background:#fff1f6;color:#985b78;padding:8px 12px;border-radius:10px;font-size:12px}
+@media(max-width:700px){#avatar3dCanvas{height:350px}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <div class="app">
@@ -171,7 +180,13 @@ nav{display:flex;gap:8px;overflow:auto;padding:17px 0 14px}
     <div class="fitting-items" id="fittingItems"><div class="empty">Añade prendas a tu armario para empezar ♡</div></div>
    </div>
   </div>
-  <div class="notice">Esta vista es solo una composición orientativa. Para verte usando tus prendas con IA, utiliza «Probador IA».</div>
+  <div class="avatar3d-panel">
+   <div class="avatar3d-head"><b>Avatar 3D giratorio ✧</b><span class="mini" id="avatar3dStatus">Preparando modelo…</span></div>
+   <canvas id="avatar3dCanvas" aria-label="Avatar tridimensional que puedes girar con el dedo o el ratón"></canvas>
+   <div class="avatar3d-controls"><button type="button" id="avatar3dFront">Vista frontal</button><button type="button" id="avatar3dBack">Vista trasera</button><button type="button" id="avatar3dReset">Reiniciar giro</button></div>
+   <p class="avatar3d-note">Este es un avatar 3D ilustrativo y giratorio, no una copia exacta de tu cuerpo. Puedes girarlo arrastrando la imagen. El probador IA genera por separado la imagen realista con tus fotos y prendas.</p>
+  </div>
+  <div class="notice">La vista por capas sirve para ordenar prendas. Para generar una imagen realista usando tu foto, utiliza «Probador IA».</div>
  </div>
 </section>
 
@@ -198,7 +213,7 @@ nav{display:flex;gap:8px;overflow:auto;padding:17px 0 14px}
 <section id="page-tryon" class="hidden">
  <div class="panel">
   <div class="section-head"><div><h3>Probador virtual con IA ✨</h3><div class="sub">Genera una imagen tuya usando prendas de tu propio armario.</div></div></div>
-  <div class="notice">La generación usa un servicio gratuito comunitario de Hugging Face. Para crear el resultado, tu foto y las prendas seleccionadas se enviarán a ese servicio. Puede haber espera, límites o interrupciones. No subas fotos privadas o sensibles.</div>
+  <div class="notice">La generación usa un servicio comunitario de Hugging Face que puede tener límites y no garantiza disponibilidad gratuita permanente. Para crear el resultado, tu foto y las prendas seleccionadas se enviarán a ese servicio. Puede haber espera, límites o interrupciones. No subas fotos privadas o sensibles.</div>
   <div class="form-fields">
    <div class="field"><label>Prenda superior</label><select id="tryTop"><option value="">Sin prenda superior</option></select></div>
    <div class="field"><label>Prenda inferior</label><select id="tryBottom"><option value="">Sin prenda inferior</option></select></div>
@@ -229,15 +244,15 @@ nav{display:flex;gap:8px;overflow:auto;padding:17px 0 14px}
 <div class="modal-bg" id="cutoutModal">
  <div class="modal cutout-modal">
   <h3>Recorta tu prenda ✂</h3>
-  <p class="help">Primero puedes seleccionar la prenda con la IA haciendo clic sobre ella. Si falta o sobra alguna zona, usa «Incluir» o «Excluir» y vuelve a hacer clic. Después puedes retocar el resultado con los pinceles manuales.</p>
+  <p class="help">La IA intentará quitar automáticamente el fondo completo. Después puedes corregir los bordes con los pinceles manuales.</p>
   <div class="cutout-tools">
-   <button class="btn secondary" id="aiSelectTool">✧ Selección automática</button>
+   <button class="btn secondary" id="aiSelectTool">✧ Quitar fondo automáticamente</button>
    <button class="btn secondary" id="aiPositiveTool">＋ Incluir zona</button><button class="btn secondary" id="aiNegativeTool">− Excluir zona</button>
    <button class="btn secondary active" id="eraseTool">Borrar manual</button><button class="btn secondary" id="restoreTool">Restaurar</button>
    <label class="brush-label">Tamaño <input type="range" id="brushSize" min="6" max="70" value="24"></label>
    <button class="btn ghost" id="undoCutout">Deshacer</button><button class="btn ghost" id="resetCutout">Reiniciar</button>
   </div>
-  <div class="help" id="aiStatus" aria-live="polite">La selección automática carga gratis el modelo de Google la primera vez que la uses. Tu foto se procesa en este dispositivo.</div>
+  <div class="help" id="aiStatus" aria-live="polite">La IA se descarga la primera vez y procesa la imagen en este dispositivo. La descarga inicial puede tardar.</div>
   <div class="cutout-stage"><canvas id="cutoutCanvas"></canvas></div>
   <div class="actions"><button class="btn" id="applyCutout">Usar este recorte</button><button class="btn ghost" id="cancelCutout">Cancelar</button></div>
  </div>
@@ -274,8 +289,8 @@ function showPreview(src){$('preview').innerHTML='';const img=document.createEle
 $('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Elige un archivo de imagen.');return;}if(f.size>12*1024*1024){alert('La imagen supera los 12 MB. Elige una imagen más pequeña.');return;}currentFileName=f.name;currentOriginal=await fileToDataURL(f);currentProcessed=currentOriginal;showPreview(currentOriginal);$('openCutoutBtn').disabled=false;$('resetBgBtn').disabled=false;$('saveItemBtn').disabled=false;if(!$('itemName').value)$('itemName').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]/g,' ');});
 function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
 
-// Editor de recorte: selección interactiva con IA + retoque manual.
-let cutoutBase=null, cutoutMask=null, cutoutMode='erase', cutoutUndo=[], aiSegmenter=null, aiImage=null, aiStrokes=[], aiReady=false, aiLoadPromise=null;
+// Editor de recorte: IA automática local + retoque manual.
+let cutoutBase=null, cutoutMask=null, cutoutMode='erase', cutoutUndo=[], aiReady=false, aiLoadPromise=null, bgRemovalModule=null;
 function drawCutoutComposite(){
  if(!cutoutBase||!cutoutMask)return;
  const c=$('cutoutCanvas'),ctx=c.getContext('2d');
@@ -283,60 +298,41 @@ function drawCutoutComposite(){
  ctx.globalCompositeOperation='destination-in';ctx.drawImage(cutoutMask,0,0);ctx.globalCompositeOperation='source-over';
 }
 function snapshotCutout(){if(cutoutMask)cutoutUndo.push(cutoutMask.toDataURL());if(cutoutUndo.length>15)cutoutUndo.shift();}
-function setCutoutMode(mode){cutoutMode=mode;['aiSelectTool','aiPositiveTool','aiNegativeTool','eraseTool','restoreTool'].forEach(id=>$(id).classList.toggle('active',({aiSelectTool:'ai-positive',aiPositiveTool:'ai-positive',aiNegativeTool:'ai-negative',eraseTool:'erase',restoreTool:'restore'})[id]===mode));}
+function setCutoutMode(mode){cutoutMode=mode;['aiSelectTool','aiPositiveTool','aiNegativeTool','eraseTool','restoreTool'].forEach(id=>$(id).classList.toggle('active',({aiSelectTool:'ai-auto',aiPositiveTool:'include',aiNegativeTool:'exclude',eraseTool:'erase',restoreTool:'restore'})[id]===mode));}
 async function openCutoutEditor(){
  if(!currentOriginal)return;
  const img=await loadImage(currentOriginal),max=1300,scale=Math.min(1,max/Math.max(img.width,img.height));
  const w=Math.round(img.width*scale),h=Math.round(img.height*scale);
  const base=document.createElement('canvas');base.width=w;base.height=h;base.getContext('2d').drawImage(img,0,0,w,h);cutoutBase=base;
- const mask=document.createElement('canvas');mask.width=w;mask.height=h;const mctx=mask.getContext('2d');mctx.fillStyle='#fff';mctx.fillRect(0,0,w,h);cutoutMask=mask;cutoutUndo=[];aiStrokes=[];aiReady=false;aiImage=null;
- const c=$('cutoutCanvas');c.width=w;c.height=h;drawCutoutComposite();$('aiStatus').textContent='Pulsa «Selección automática» y luego toca la prenda que quieres conservar.';$('cutoutModal').classList.add('show');setCutoutMode('erase');
+ const mask=document.createElement('canvas');mask.width=w;mask.height=h;const mctx=mask.getContext('2d');mctx.fillStyle='#fff';mctx.fillRect(0,0,w,h);cutoutMask=mask;cutoutUndo=[];aiReady=false;
+ const c=$('cutoutCanvas');c.width=w;c.height=h;drawCutoutComposite();$('aiStatus').textContent='Pulsa «Quitar fondo automáticamente». También puedes usar el pincel manual.';$('cutoutModal').classList.add('show');setCutoutMode('erase');
 }
 $('openCutoutBtn').onclick=openCutoutEditor;
-$('eraseTool').onclick=()=>setCutoutMode('erase');$('restoreTool').onclick=()=>setCutoutMode('restore');
-$('aiSelectTool').onclick=()=>{setCutoutMode('ai-positive');ensureAiSegmenter();};
-$('aiPositiveTool').onclick=()=>{setCutoutMode('ai-positive');$('aiStatus').textContent='Toca otra parte de la prenda para incluirla.';};
-$('aiNegativeTool').onclick=()=>{setCutoutMode('ai-negative');$('aiStatus').textContent='Toca una zona que la IA incluyó por error para excluirla.';};
-async function ensureAiSegmenter(){
- if(aiReady)return true;
- if(aiLoadPromise)return aiLoadPromise;
- aiLoadPromise=(async()=>{
-  $('aiStatus').textContent='Cargando el modelo gratuito de selección… La primera descarga puede tardar un poco.';
-  try{
-   if(!aiSegmenter){
-    const mp=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/+esm');
-    const vision=await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/wasm');
-    aiSegmenter=await mp.InteractiveSegmenter.createFromOptions(vision,{baseOptions:{modelAssetPath:'https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task',delegate:'CPU'}});
-   }
-   aiImage=await loadImage(cutoutBase.toDataURL('image/png'));aiSegmenter.setImage(aiImage);aiReady=true;
-   $('aiStatus').textContent='IA lista. Haz clic en el centro de la prenda. Puedes añadir puntos para mejorar la selección.';return true;
-  }catch(err){console.error(err);$('aiStatus').textContent='No se pudo cargar la IA. Revisa tu conexión e inténtalo otra vez; el recorte manual sigue funcionando.';return false;}
-  finally{aiLoadPromise=null;}
- })();
- return aiLoadPromise;
-}
-async function aiClick(e){
- if(!await ensureAiSegmenter())return;
- const c=$('cutoutCanvas'),rect=c.getBoundingClientRect();
- const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)),y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));
- snapshotCutout();aiStrokes.push({brushMode:cutoutMode==='ai-negative'?2:1,point:[{x,y}],isCompleted:true});
- $('aiStatus').textContent='La IA está calculando el contorno…';
+$('eraseTool').onclick=()=>{setCutoutMode('erase');$('aiStatus').textContent='Pinta sobre las zonas que quieres borrar.';};
+$('restoreTool').onclick=()=>{setCutoutMode('restore');$('aiStatus').textContent='Pinta sobre las zonas que quieres recuperar.';};
+$('aiPositiveTool').onclick=()=>{setCutoutMode('include');$('aiStatus').textContent='El pincel manual restaura la zona que marques.';};
+$('aiNegativeTool').onclick=()=>{setCutoutMode('exclude');$('aiStatus').textContent='El pincel manual borra la zona que marques.';};
+$('aiSelectTool').onclick=async()=>{
+ if(!cutoutBase)return;
+ const btn=$('aiSelectTool');btn.disabled=true;$('aiStatus').textContent='Cargando IA de recorte. La primera descarga puede ser grande; espera sin cerrar la página…';
  try{
-  const result=aiSegmenter.segment(aiStrokes),data=result.getAsFloat32Array(),mw=result.width,mh=result.height;
-  const maskCanvas=document.createElement('canvas');maskCanvas.width=mw;maskCanvas.height=mh;const mctx=maskCanvas.getContext('2d');
-  const pixels=mctx.createImageData(mw,mh);
-  for(let i=0;i<data.length;i++){const a=Math.max(0,Math.min(255,Math.round(data[i]*255)));const j=i*4;pixels.data[j]=255;pixels.data[j+1]=255;pixels.data[j+2]=255;pixels.data[j+3]=a;}
-  mctx.putImageData(pixels,0,0);const target=cutoutMask.getContext('2d');target.clearRect(0,0,cutoutMask.width,cutoutMask.height);target.drawImage(maskCanvas,0,0,cutoutMask.width,cutoutMask.height);drawCutoutComposite();
-  result.close();$('aiStatus').textContent='Selección aplicada. Añade puntos positivos o negativos si hace falta, o cambia a los pinceles manuales para corregir bordes.';
- }catch(err){console.error(err);aiStrokes.pop();$('aiStatus').textContent='La selección falló en esta foto. Prueba con otro punto o usa el recorte manual.';}
-}
+  if(!bgRemovalModule){bgRemovalModule=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.6/+esm');}
+  $('aiStatus').textContent='Analizando la foto y quitando el fondo en este dispositivo…';
+  const blob=await bgRemovalModule.removeBackground(cutoutBase,{model:'isnet_quint8',device:'cpu',output:{format:'image/png'},progress:(key,current,total)=>{$('aiStatus').textContent='Preparando IA: '+key+' '+Math.round(current/Math.max(total,1)*100)+'%';}});
+  const out=await loadImage(URL.createObjectURL(blob));snapshotCutout();const maskCanvas=document.createElement('canvas');maskCanvas.width=cutoutBase.width;maskCanvas.height=cutoutBase.height;const mctx=maskCanvas.getContext('2d');mctx.drawImage(out,0,0,maskCanvas.width,maskCanvas.height);
+  const pixels=mctx.getImageData(0,0,maskCanvas.width,maskCanvas.height);const maskData=cutoutMask.getContext('2d').createImageData(maskCanvas.width,maskCanvas.height);
+  for(let i=0;i<pixels.data.length;i+=4){maskData.data[i]=255;maskData.data[i+1]=255;maskData.data[i+2]=255;maskData.data[i+3]=pixels.data[i+3];}
+  cutoutMask.getContext('2d').putImageData(maskData,0,0);drawCutoutComposite();URL.revokeObjectURL(out.src);aiReady=true;$('aiStatus').textContent='¡Fondo eliminado! Corrige los bordes con borrar/restaurar y luego pulsa «Usar este recorte».';setCutoutMode('erase');
+ }catch(err){console.error(err);$('aiStatus').textContent='La IA no pudo cargar: '+(err?.message||'error de conexión')+'. Comprueba que abriste la página publicada con HTTPS y que tienes internet. El pincel manual sigue disponible.';}
+ finally{btn.disabled=false;}
+};
 function paintCutout(e){
  if(!cutoutMask)return;const c=$('cutoutCanvas'),rect=c.getBoundingClientRect();
  const x=(e.clientX-rect.left)*(c.width/rect.width),y=(e.clientY-rect.top)*(c.height/rect.height),radius=Number($('brushSize').value)/2;
- const ctx=cutoutMask.getContext('2d');ctx.globalCompositeOperation=cutoutMode==='erase'?'destination-out':'source-over';ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over';drawCutoutComposite();
+ const ctx=cutoutMask.getContext('2d');ctx.globalCompositeOperation=(cutoutMode==='erase'||cutoutMode==='exclude')?'destination-out':'source-over';ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over';drawCutoutComposite();
 }
 let painting=false;
-$('cutoutCanvas').addEventListener('pointerdown',async e=>{if(cutoutMode==='ai-positive'||cutoutMode==='ai-negative'){await aiClick(e);return;}painting=true;$('cutoutCanvas').setPointerCapture(e.pointerId);snapshotCutout();paintCutout(e);});
+$('cutoutCanvas').addEventListener('pointerdown',async e=>{painting=true;$('cutoutCanvas').setPointerCapture(e.pointerId);snapshotCutout();paintCutout(e);});
 $('cutoutCanvas').addEventListener('pointermove',e=>{if(painting)paintCutout(e);});$('cutoutCanvas').addEventListener('pointerup',()=>painting=false);$('cutoutCanvas').addEventListener('pointercancel',()=>painting=false);
 $('undoCutout').onclick=async()=>{const prev=cutoutUndo.pop();if(!prev)return;const im=await loadImage(prev),ctx=cutoutMask.getContext('2d');ctx.clearRect(0,0,cutoutMask.width,cutoutMask.height);ctx.drawImage(im,0,0);drawCutoutComposite();if(aiStrokes.length)aiStrokes.pop();};
 $('resetCutout').onclick=()=>{if(!cutoutMask)return;const ctx=cutoutMask.getContext('2d');ctx.clearRect(0,0,cutoutMask.width,cutoutMask.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,cutoutMask.width,cutoutMask.height);cutoutUndo=[];aiStrokes=[];drawCutoutComposite();};
@@ -381,6 +377,7 @@ function applyGarment(item){
  const d=defaults[slot];Object.assign(img.style,d);img.dataset.baseWidth=parseFloat(d.width);img.dataset.baseHeight=parseFloat(d.height);makeDraggable(img);layer.appendChild(img);$('garmentScale').value=100;$('garmentScale').oninput=()=>{const scale=Number($('garmentScale').value)/100;img.style.width=(Number(img.dataset.baseWidth)*scale)+'%';img.style.height=(Number(img.dataset.baseHeight)*scale)+'%';};$('resetGarmentPosition').onclick=()=>{Object.assign(img.style,d);$('garmentScale').value=100;};
  if(slot==='dress'){delete currentOutfit.top;delete currentOutfit.bottom;$('layer-top').innerHTML='';$('layer-bottom').innerHTML='';}
  if(slot==='top'||slot==='bottom'){delete currentOutfit.dress;$('layer-dress').innerHTML='';}
+ window.dispatchEvent(new CustomEvent('closet-outfit-updated',{detail:currentOutfit}));
 }
 function makeDraggable(el){
  let startX=0,startY=0,left=0,top=0,drag=false;
@@ -388,7 +385,7 @@ function makeDraggable(el){
  el.addEventListener('pointermove',e=>{if(!drag)return;const box=$('avatarCanvas').getBoundingClientRect();el.style.left=(left+(e.clientX-startX)/box.width*100)+'%';el.style.top=(top+(e.clientY-startY)/box.height*100)+'%';});
  el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointercancel',()=>drag=false);
 }
-$('clearOutfitBtn').onclick=()=>{currentOutfit={};['top','bottom','dress','shoes','legwear','accessory'].forEach(s=>$('layer-'+s).innerHTML='');};
+$('clearOutfitBtn').onclick=()=>{currentOutfit={};['top','bottom','dress','shoes','legwear','accessory'].forEach(s=>$('layer-'+s).innerHTML='');window.dispatchEvent(new CustomEvent('closet-outfit-updated',{detail:currentOutfit}));};
 const styleGuides={
 'Coquette':'Lazos, encajes, tonos suaves, faldas y detalles delicados.',
 'Grunge':'Capas, cuadros, denim, prendas oscuras y siluetas relajadas.',
@@ -432,15 +429,22 @@ let personPhotoData=null, facePhotoData=null, latestTryonData=null;
 function readImageFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
 function showDataPreview(containerId,data){const box=$(containerId);box.innerHTML='';if(!data){box.innerHTML='<div class="preview-placeholder">Todavía no hay foto guardada</div>';return;}const img=document.createElement('img');img.src=data;box.appendChild(img);}
 function loadSavedProfile(){try{const p=JSON.parse(localStorage.getItem('closet-aslita-profile')||'{}');personPhotoData=p.person||null;facePhotoData=p.face||null;}catch(e){}showDataPreview('personPhotoPreview',personPhotoData);showDataPreview('facePhotoPreview',facePhotoData);}
-$('personPhotoInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Elige una imagen.');if(f.size>10*1024*1024)return alert('Elige una foto de menos de 10 MB.');personPhotoData=await readImageFile(f);showDataPreview('personPhotoPreview',personPhotoData);});
-$('facePhotoInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Elige una imagen.');if(f.size>10*1024*1024)return alert('Elige una foto de menos de 10 MB.');facePhotoData=await readImageFile(f);showDataPreview('facePhotoPreview',facePhotoData);});
+$('personPhotoInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Elige una imagen.');if(f.size>8*1024*1024)return alert('Elige una foto de menos de 8 MB.');personPhotoData=await readImageFile(f);showDataPreview('personPhotoPreview',personPhotoData);});
+$('facePhotoInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Elige una imagen.');if(f.size>8*1024*1024)return alert('Elige una foto de menos de 8 MB.');facePhotoData=await readImageFile(f);showDataPreview('facePhotoPreview',facePhotoData);});
 $('saveProfileBtn').onclick=()=>{if(!personPhotoData){alert('Añade primero una foto de cuerpo completo.');return;}localStorage.setItem('closet-aslita-profile',JSON.stringify({person:personPhotoData,face:facePhotoData,savedAt:new Date().toISOString()}));alert('Tus fotos de referencia quedaron guardadas en este dispositivo. ♡');};
 $('deleteProfileBtn').onclick=()=>{if(!confirm('¿Eliminar las fotos guardadas de tu perfil?'))return;localStorage.removeItem('closet-aslita-profile');personPhotoData=null;facePhotoData=null;showDataPreview('personPhotoPreview',null);showDataPreview('facePhotoPreview',null);};
 function tryonOptionsFor(items,selectId,groups){const sel=$(selectId),previous=sel.value;sel.innerHTML='<option value="">'+(selectId==='tryTop'?'Sin prenda superior':selectId==='tryBottom'?'Sin prenda inferior':'No usar vestido/enterito')+'</option>';items.filter(x=>groups.includes(x.category)).forEach(item=>{const o=document.createElement('option');o.value=String(item.id);o.textContent=item.name+' · '+item.category;sel.appendChild(o);});if([...sel.options].some(o=>o.value===previous))sel.value=previous;}
 async function refreshTryonGarments(){try{const items=await allItems();tryonOptionsFor(items,'tryTop',['Poleras y tops','Camisas y blusas','Sweaters y chalecos','Chaquetas y abrigos']);tryonOptionsFor(items,'tryBottom',['Pantalones','Shorts','Faldas']);tryonOptionsFor(items,'tryOnePiece',['Vestidos y enteritos']);}catch(e){$('tryonStatus').textContent='No pude leer tu armario. Vuelve a abrir la página.';}}
 $('refreshTryonItems').onclick=refreshTryonGarments;
 function dataUrlToFile(dataUrl,name){const [meta,b64]=dataUrl.split(',');const mime=(meta.match(/data:(.*?);base64/)||[])[1]||'image/png';const bin=atob(b64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new File([arr],name,{type:mime});}
-async function getFileFromGradio(value){if(value instanceof File)return value;if(value&&value.url){const res=await fetch(value.url);if(!res.ok)throw new Error('No se pudo recuperar la imagen generada.');return new File([await res.blob()],'resultado.png',{type:'image/png'});}if(value&&value.path){const res=await fetch('https://fashn-ai-fashn-vton-1-5.hf.space/file='+encodeURIComponent(value.path));if(!res.ok)throw new Error('No se pudo recuperar el resultado del modelo.');return new File([await res.blob()],'resultado.png',{type:'image/png'});}throw new Error('El servicio no devolvió una imagen reconocible.');}
+async function getFileFromGradio(value){
+ if(value instanceof File||value instanceof Blob)return new File([value],'resultado.png',{type:value.type||'image/png'});
+ const host='https://fashn-ai-fashn-vton-1-5.hf.space';let url=value?.url||value?.path;
+ if(!url)throw new Error('El servicio no devolvió una imagen reconocible.');
+ if(url.startsWith('/'))url=host+url;else if(!/^https?:/i.test(url))url=host+'/gradio_api/file='+encodeURIComponent(url);
+ const res=await fetch(url);if(!res.ok)throw new Error('El servidor generó un resultado, pero no se pudo descargar ('+res.status+').');
+ const blob=await res.blob();return new File([blob],'resultado.png',{type:blob.type||'image/png'});
+}
 async function runTryonStep(client,personFile,garmentFile,category){const p=await client.upload(personFile);const g=await client.upload(garmentFile);const result=await client.predict('/try_on',{person_image:p,garment_image:g,category,garment_photo_type:'flat-lay',num_timesteps:30,guidance_scale:1.5,seed:42,segmentation_free:true});if(!result.data||!result.data[0])throw new Error('La IA no devolvió una imagen.');return await getFileFromGradio(result.data[0]);}
 $('generateTryonBtn').onclick=async()=>{
  if(!$('tryonConsent').checked){alert('Marca la casilla para autorizar el envío de las imágenes al servicio externo.');return;}
@@ -449,17 +453,17 @@ $('generateTryonBtn').onclick=async()=>{
  if(!chosen.length){alert('Selecciona al menos una prenda.');return;}
  const btn=$('generateTryonBtn');btn.disabled=true;$('saveTryonResult').disabled=true;$('tryonResult').innerHTML='<div class="preview-placeholder">Preparando tu probador… ♡</div>';
  try{
-  $('tryonStatus').textContent='Conectando con el modelo gratuito. La primera carga puede tardar y puede haber cola.';
-  const {Client}=await import('https://cdn.jsdelivr.net/npm/@gradio/client@1.17.1/dist/index.min.js');
+  $('tryonStatus').textContent='Conectando con FASHN VTON. El servidor comunitario puede tener cola o cuota diaria.';
+  const {Client}=await import('https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js');
   const client=await Client.connect('fashn-ai/fashn-vton-1.5');
   let personFile=dataUrlToFile(personPhotoData,'mi-foto.png');
   for(let i=0;i<chosen.length;i++){
    $('tryonStatus').textContent=`Generando prenda ${i+1} de ${chosen.length}. No cierres esta página…`;
-   const garmentFile=dataUrlToFile(chosen[i].item.image,'prenda-${i+1}.png');
+   const garmentFile=dataUrlToFile(chosen[i].item.image,`prenda-${i+1}.png`);
    personFile=await runTryonStep(client,personFile,garmentFile,chosen[i].cat);
   }
   const data=await readImageFile(personFile);latestTryonData=data;showDataPreview('tryonResult',data);$('saveTryonResult').disabled=false;$('tryonStatus').textContent='¡Tu imagen está lista! Puedes guardarla en Mis looks. ♡';
- }catch(err){console.error(err);$('tryonResult').innerHTML='<div class="preview-placeholder">No se pudo generar esta vez. El servidor gratuito puede estar ocupado, dormido o haber alcanzado su límite. Prueba más tarde o abre la demo original.</div>';$('tryonStatus').textContent='Error del probador: '+(err&&err.message?err.message:'servicio no disponible');}
+ }catch(err){console.error(err);$('tryonResult').innerHTML='<div class="preview-placeholder">No se pudo generar esta vez. El servidor gratuito puede estar ocupado, dormido o haber alcanzado su límite. Prueba más tarde o abre la demo original.</div>';$('tryonStatus').textContent='No se pudo generar: '+(err&&err.message?err.message:'servicio no disponible')+'. Puedes probar más tarde; el servicio externo no depende de esta página.';}
  finally{btn.disabled=false;}
 };
 $('saveTryonResult').onclick=()=>{if(!latestTryonData)return;const looks=JSON.parse(localStorage.getItem('closet-aslita-looks')||'[]');saveGeneratedLook().then(chosen=>{looks.unshift({id:Date.now(),date:new Date().toISOString(),image:latestTryonData,items:chosen.map(x=>({id:x.id,name:x.name,image:x.image,category:x.category})),generated:true});localStorage.setItem('closet-aslita-looks',JSON.stringify(looks));alert('Imagen guardada en Mis looks. ♡');renderLooks();});};
@@ -467,5 +471,47 @@ async function saveGeneratedLook(){const items=await allItems();const chosen=[$(
 loadSavedProfile();
 
 </script>
+
+<script type="module">
+const statusEl=document.getElementById('avatar3dStatus');
+const canvas=document.getElementById('avatar3dCanvas');
+if(canvas){
+ try{
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const {OrbitControls}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,1.15,5.8);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd6a8bd,2));const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-3,5,5);scene.add(key);const rim=new THREE.DirectionalLight(0xf3a9cb,1.1);rim.position.set(3,2,-4);scene.add(rim);
+  const avatar=new THREE.Group();scene.add(avatar);
+  const mat=(color,rough=.78)=>new THREE.MeshStandardMaterial({color,roughness:rough});
+  const skin=mat('#e9bda9'),hair=mat('#813d4d'),shirt=mat('#d98eae'),pants=mat('#6c6278'),shoe=mat('#f5e9ef'),eye=mat('#49333a');
+  function ball(x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);avatar.add(m);return m;}
+  function capsule(x,y,z,r,len,material,rot=0){const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,6,16),material);m.position.set(x,y,z);m.rotation.z=rot;avatar.add(m);return m;}
+  // Cabeza, cuello y cabello
+  ball(0,2.28,0,.34,.43,.31,skin);ball(0,2.48,-.045,.36,.31,.32,hair);ball(-.23,2.28,.015,.11,.32,.25,hair);ball(.23,2.28,.015,.11,.32,.25,hair);
+  ball(-.12,2.31,.285,.025,.035,.018,eye);ball(.12,2.31,.285,.025,.035,.018,eye);ball(0,2.18,.29,.07,.018,.018,mat('#b86f7b'));
+  capsule(0,1.79,0,.12,.14,skin);
+  // Torso y cadera
+  const torso=ball(0,1.32,0,.49,.62,.29,shirt);const hips=ball(0,.79,0,.42,.27,.27,pants);
+  // Brazos articulados
+  capsule(-.58,1.38,0,.13,.52,skin,-.12);capsule(.58,1.38,0,.13,.52,skin,.12);ball(-.63,.99,.02,.13,.15,.13,skin);ball(.63,.99,.02,.13,.15,.13,skin);
+  // Piernas y calzado
+  capsule(-.22,.28,0,.18,.66,pants);capsule(.22,.28,0,.18,.66,pants);ball(-.22,-.12,.12,.2,.13,.32,shoe);ball(.22,-.12,.12,.2,.13,.32,shoe);
+  // Cuello de camiseta y detalles de costuras suaves
+  const collar=new THREE.Mesh(new THREE.TorusGeometry(.13,.025,8,32),mat('#f9e9ef'));collar.position.set(0,1.82,.02);collar.rotation.x=Math.PI/2;avatar.add(collar);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),new THREE.MeshBasicMaterial({color:0xeed6e1,transparent:true,opacity:.55}));floor.rotation.x=-Math.PI/2;floor.position.y=-.28;scene.add(floor);
+  const controls=new OrbitControls(camera,renderer.domElement);controls.enablePan=false;controls.enableDamping=true;controls.minDistance=4.1;controls.maxDistance=7.4;controls.target.set(0,1.12,0);controls.minPolarAngle=.45;controls.maxPolarAngle=2.55;
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(canvas);
+  function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
+  function face(angle){controls.autoRotate=false;const radius=5.8;camera.position.set(Math.sin(angle)*radius,1.15,Math.cos(angle)*radius);controls.target.set(0,1.12,0);controls.update();}
+  document.getElementById('avatar3dFront')?.addEventListener('click',()=>face(0));document.getElementById('avatar3dBack')?.addEventListener('click',()=>face(Math.PI));document.getElementById('avatar3dReset')?.addEventListener('click',()=>face(0));
+  // Actualiza los tonos del avatar cuando se eligen prendas propias.
+  function colorFor(c){return ({Negro:'#29252b',Blanco:'#f4edf0',Gris:'#85818b',Beige:'#c8b69e',Marrón:'#80573f',Rojo:'#bd4055',Rosa:'#df8eae',Morado:'#8b6bb0',Azul:'#638bb9',Verde:'#719878',Amarillo:'#e3c65e',Naranja:'#d88b52',Multicolor:'#b77ca0'})[c]||'#d98eae';}
+  window.addEventListener('closet-outfit-updated',ev=>{const outfit=ev.detail||{};shirt.color.set(colorFor(outfit.dress?.color||outfit.top?.color));pants.color.set(colorFor(outfit.bottom?.color));renderer.render(scene,camera);});
+  statusEl.textContent='Modelo 3D listo · arrastra para girar';
+ }catch(err){console.error(err);statusEl.textContent='No se pudo cargar el motor 3D. Abre esta página publicada con HTTPS y revisa tu conexión.';canvas.replaceWith(Object.assign(document.createElement('div'),{className:'preview-placeholder',textContent:'El modelo 3D necesita cargar Three.js desde internet. Vuelve a intentarlo con conexión.'}));}
+}
+</script>
+
 </body>
 </html>
