@@ -318,7 +318,10 @@ $('aiSelectTool').onclick=async()=>{
  try{
   if(!bgRemovalModule){bgRemovalModule=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.6/+esm');}
   $('aiStatus').textContent='Analizando la foto y quitando el fondo en este dispositivo…';
-  const blob=await bgRemovalModule.removeBackground(cutoutBase,{model:'isnet_quint8',device:'cpu',output:{format:'image/png'},progress:(key,current,total)=>{$('aiStatus').textContent='Preparando IA: '+key+' '+Math.round(current/Math.max(total,1)*100)+'%';}});
+  const inputBlob=await new Promise((resolve,reject)=>cutoutBase.toBlob(b=>b?resolve(b):reject(new Error('No se pudo preparar la imagen para el recorte.')),'image/png'));
+  const removeBg=bgRemovalModule.removeBackground||bgRemovalModule.default?.removeBackground;
+  if(typeof removeBg!=='function')throw new Error('La librería de recorte cargó sin encontrar su función principal.');
+  const blob=await removeBg(inputBlob,{model:'isnet_quint8',device:'cpu',output:{format:'image/png'},progress:(key,current,total)=>{$('aiStatus').textContent='Preparando IA: '+key+' '+Math.round(current/Math.max(total,1)*100)+'%';}});
   const out=await loadImage(URL.createObjectURL(blob));snapshotCutout();const maskCanvas=document.createElement('canvas');maskCanvas.width=cutoutBase.width;maskCanvas.height=cutoutBase.height;const mctx=maskCanvas.getContext('2d');mctx.drawImage(out,0,0,maskCanvas.width,maskCanvas.height);
   const pixels=mctx.getImageData(0,0,maskCanvas.width,maskCanvas.height);const maskData=cutoutMask.getContext('2d').createImageData(maskCanvas.width,maskCanvas.height);
   for(let i=0;i<pixels.data.length;i+=4){maskData.data[i]=255;maskData.data[i+1]=255;maskData.data[i+2]=255;maskData.data[i+3]=pixels.data[i+3];}
@@ -445,7 +448,13 @@ async function getFileFromGradio(value){
  const res=await fetch(url);if(!res.ok)throw new Error('El servidor generó un resultado, pero no se pudo descargar ('+res.status+').');
  const blob=await res.blob();return new File([blob],'resultado.png',{type:blob.type||'image/png'});
 }
-async function runTryonStep(client,personFile,garmentFile,category){const p=await client.upload(personFile);const g=await client.upload(garmentFile);const result=await client.predict('/try_on',{person_image:p,garment_image:g,category,garment_photo_type:'flat-lay',num_timesteps:30,guidance_scale:1.5,seed:42,segmentation_free:true});if(!result.data||!result.data[0])throw new Error('La IA no devolvió una imagen.');return await getFileFromGradio(result.data[0]);}
+async function runTryonStep(client,handle_file,personFile,garmentFile,category){
+ if(!(personFile instanceof Blob)||!personFile.size)throw new Error('La foto de perfil no llegó como archivo válido.');
+ if(!(garmentFile instanceof Blob)||!garmentFile.size)throw new Error('La foto de la prenda no llegó como archivo válido.');
+ const result=await client.predict('/try_on',{person_image:handle_file(personFile),garment_image:handle_file(garmentFile),category,garment_photo_type:'flat-lay',num_timesteps:30,guidance_scale:1.5,seed:42,segmentation_free:true});
+ if(!result?.data?.[0])throw new Error('El servidor no devolvió una imagen. Puede estar ocupado o haber rechazado la solicitud.');
+ return await getFileFromGradio(result.data[0]);
+}
 $('generateTryonBtn').onclick=async()=>{
  if(!$('tryonConsent').checked){alert('Marca la casilla para autorizar el envío de las imágenes al servicio externo.');return;}
  if(!personPhotoData){alert('Primero guarda tu foto de cuerpo completo en Mi perfil.');return;}
@@ -454,13 +463,14 @@ $('generateTryonBtn').onclick=async()=>{
  const btn=$('generateTryonBtn');btn.disabled=true;$('saveTryonResult').disabled=true;$('tryonResult').innerHTML='<div class="preview-placeholder">Preparando tu probador… ♡</div>';
  try{
   $('tryonStatus').textContent='Conectando con FASHN VTON. El servidor comunitario puede tener cola o cuota diaria.';
-  const {Client}=await import('https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js');
+  const {Client,handle_file}=await import('https://cdn.jsdelivr.net/npm/@gradio/client@1.15.1/dist/index.min.js');
+  if(typeof handle_file!=='function')throw new Error('No se pudo cargar el adaptador de imágenes del probador.');
   const client=await Client.connect('fashn-ai/fashn-vton-1.5');
   let personFile=dataUrlToFile(personPhotoData,'mi-foto.png');
   for(let i=0;i<chosen.length;i++){
    $('tryonStatus').textContent=`Generando prenda ${i+1} de ${chosen.length}. No cierres esta página…`;
    const garmentFile=dataUrlToFile(chosen[i].item.image,`prenda-${i+1}.png`);
-   personFile=await runTryonStep(client,personFile,garmentFile,chosen[i].cat);
+   personFile=await runTryonStep(client,handle_file,personFile,garmentFile,chosen[i].cat);
   }
   const data=await readImageFile(personFile);latestTryonData=data;showDataPreview('tryonResult',data);$('saveTryonResult').disabled=false;$('tryonStatus').textContent='¡Tu imagen está lista! Puedes guardarla en Mis looks. ♡';
  }catch(err){console.error(err);$('tryonResult').innerHTML='<div class="preview-placeholder">No se pudo generar esta vez. El servidor gratuito puede estar ocupado, dormido o haber alcanzado su límite. Prueba más tarde o abre la demo original.</div>';$('tryonStatus').textContent='No se pudo generar: '+(err&&err.message?err.message:'servicio no disponible')+'. Puedes probar más tarde; el servicio externo no depende de esta página.';}
@@ -509,7 +519,7 @@ if(canvas){
   function colorFor(c){return ({Negro:'#29252b',Blanco:'#f4edf0',Gris:'#85818b',Beige:'#c8b69e',Marrón:'#80573f',Rojo:'#bd4055',Rosa:'#df8eae',Morado:'#8b6bb0',Azul:'#638bb9',Verde:'#719878',Amarillo:'#e3c65e',Naranja:'#d88b52',Multicolor:'#b77ca0'})[c]||'#d98eae';}
   window.addEventListener('closet-outfit-updated',ev=>{const outfit=ev.detail||{};shirt.color.set(colorFor(outfit.dress?.color||outfit.top?.color));pants.color.set(colorFor(outfit.bottom?.color));renderer.render(scene,camera);});
   statusEl.textContent='Modelo 3D listo · arrastra para girar';
- }catch(err){console.error(err);statusEl.textContent='No se pudo cargar el motor 3D. Abre esta página publicada con HTTPS y revisa tu conexión.';canvas.replaceWith(Object.assign(document.createElement('div'),{className:'preview-placeholder',textContent:'El modelo 3D necesita cargar Three.js desde internet. Vuelve a intentarlo con conexión.'}));}
+ }catch(err){console.error(err);statusEl.textContent='No se pudo cargar el motor 3D. Comprueba conexión y compatibilidad WebGL del navegador.';canvas.replaceWith(Object.assign(document.createElement('div'),{className:'preview-placeholder',textContent:'El modelo 3D necesita cargar Three.js desde internet. Vuelve a intentarlo con conexión.'}));}
 }
 </script>
 
