@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8ef">
+<title>Closet Aslita ♡</title>
+<style>
+:root{--pink:#e99ab9;--deep:#a94f78;--pale:#fff2f7;--cream:#fffafd;--ink:#503c47;--muted:#9b8490;--line:#f1dce5;--shadow:0 12px 35px #b76b8917}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff9fc,#fbedf3);color:var(--ink);font-family:Inter,ui-rounded,"Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#f4bfd2,#dc7fa5);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 8px 18px #d98baa55}
+h1{font-family:Georgia,serif;font-weight:500;font-size:28px;margin:0;color:#9e5575;letter-spacing:.2px}.tagline{font-size:10px;letter-spacing:2px;color:#b68b9e;margin-top:3px}
+.header-note{font-size:12px;color:var(--muted);background:#fff9fc;border:1px solid var(--line);padding:10px 14px;border-radius:30px}
+.hero{background:linear-gradient(115deg,#f8dce7,#fbeaf1 55%,#f5d9e6);border:1px solid #f1d2df;border-radius:25px;padding:25px 27px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow);overflow:hidden}
+.hero h2{font-family:Georgia,serif;font-size:clamp(25px,4vw,37px);font-weight:500;margin:0 0 7px;color:#92506e}.hero p{margin:0;color:#946d7f;font-size:14px;max-width:490px;line-height:1.5}.hero-art{font-size:65px;opacity:.82;transform:rotate(-9deg);padding:0 20px}
+nav{display:flex;gap:8px;overflow:auto;padding:17px 0 14px}
+.navbtn{white-space:nowrap;background:#fff9fc;color:#9b7185;border:1px solid var(--line);border-radius:14px;padding:11px 15px;font-size:13px}
+.navbtn.active{background:#b96e8e;color:white;border-color:#b96e8e;box-shadow:0 6px 14px #b96e8e33}
+.panel{background:#fffdfd;border:1px solid var(--line);border-radius:22px;padding:21px;box-shadow:var(--shadow);margin-bottom:18px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.section-head h3{font-family:Georgia,serif;font-size:23px;font-weight:500;color:#94536f;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+.btn{background:#b96e8e;color:white;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:650;box-shadow:0 5px 12px #b96e8e24}.btn.secondary{background:#fff1f6;color:#a35f7d;border:1px solid #f0d5e1;box-shadow:none}.btn.ghost{background:transparent;color:#a35f7d;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#fff0f1;color:#b35e70;border:1px solid #f3d4d9;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}.stat{background:#fff8fb;border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-family:Georgia,serif;color:#a65f7d;font-size:25px;font-weight:500}.stat span{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select,.field input,.field select{background:#fffafd;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink);outline:none}.toolbar input{flex:1;min-width:170px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}.item{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white;position:relative}.item-img{height:165px;background:repeating-conic-gradient(#fff 0 25%,#faf3f6 0 50%) 50%/18px 18px;display:grid;place-items:center;padding:10px}.item-img img{max-width:100%;max-height:100%;object-fit:contain}.item-info{padding:11px}.item-info b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-info small{color:var(--muted);font-size:11px}.item-actions{display:flex;gap:6px;margin-top:9px}.mini{font-size:11px;padding:7px 9px;border-radius:9px;background:#fff1f6;color:#a35f7d}.empty{grid-column:1/-1;text-align:center;padding:38px 15px;color:var(--muted);border:1px dashed #e9cbd8;border-radius:16px}.empty .big{font-size:40px;margin-bottom:8px}
+.add-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:20px}.drop{border:1.5px dashed #dfa9bf;background:#fff8fb;border-radius:18px;min-height:270px;display:grid;place-items:center;text-align:center;padding:20px;cursor:pointer}.drop:hover{background:#fff1f6}.drop input{display:none}.preview{min-height:260px;background:repeating-conic-gradient(#fff 0 25%,#faf3f6 0 50%) 50%/18px 18px;border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;overflow:hidden}.preview img{max-width:100%;max-height:330px;object-fit:contain}.preview-placeholder{color:#b99aaa;text-align:center;padding:20px}.form-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;color:#9b7185;font-weight:650}.field input,.field select{width:100%}.field.full{grid-column:1/-1}.help{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hidden{display:none!important}.notice{padding:11px 13px;border-radius:12px;background:#fff5e9;color:#98734c;font-size:12px;line-height:1.5;margin:12px 0}.success{background:#eef9f0;color:#54845d}.footer{text-align:center;color:#b69aa8;font-size:11px;padding:14px}
+.modal-bg{position:fixed;inset:0;background:#38212e77;display:none;place-items:center;padding:18px;z-index:5}.modal-bg.show{display:grid}.modal{background:#fffafd;border-radius:20px;padding:22px;max-width:430px;width:100%;box-shadow:0 20px 70px #381b2d44}.modal h3{font-family:Georgia,serif;font-weight:500;color:#94536f;margin:0 0 14px}.modal .field{margin:10px 0}
+@media(max-width:700px){.app{padding:14px}.header-note{display:none}.hero{padding:20px}.hero-art{font-size:45px;padding:0}.add-layout{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item-img{height:145px}.panel{padding:16px}.form-fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+.fitting-panel{padding:20px}.fitting-layout{display:grid;grid-template-columns:minmax(280px,.95fr) minmax(300px,1.05fr);gap:16px;align-items:stretch}
+.avatar-stage{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fff8fb,#f9eaf1);padding:13px;display:flex;flex-direction:column;min-width:0}
+.avatar-topline{display:flex;justify-content:space-between;align-items:center;color:#b07891;font-size:10px;letter-spacing:1.5px;font-weight:800}
+.avatar-canvas{height:490px;position:relative;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 35%,#fff 0,#fff9fc 62%,#f7e5ed 100%);margin:10px 0}
+.doll{position:absolute;height:96%;width:auto;max-width:92%;left:50%;bottom:0;transform:translateX(-50%);filter:drop-shadow(0 5px 5px #9b61701c)}
+.avatar-layer{position:absolute;inset:0;pointer-events:none}
+.avatar-layer img{position:absolute;object-fit:contain;max-width:none;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 2px #5633421c)}
+#layer-top img{left:31%;top:29%;width:38%;height:28%}
+#layer-bottom img{left:32%;top:52%;width:36%;height:38%}
+#layer-dress img{left:30%;top:28%;width:40%;height:61%}
+#layer-shoes img{left:31%;top:88%;width:38%;height:10%}
+#layer-accessory img{left:34%;top:19%;width:32%;height:17%}
+.avatar-face-photo{position:absolute;left:40%;top:8%;width:20%;height:12%;border-radius:48% 48% 45% 45%;background-size:cover;background-position:center;display:none;z-index:2}
+.avatar-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.avatar-tip{font-size:10px;line-height:1.45;text-align:center;color:#a88b9a;margin:10px 4px 0}
+.closet-side{border:1px solid var(--line);border-radius:18px;background:#fffdfd;padding:13px;min-width:0;display:flex;flex-direction:column;max-height:650px}
+.closet-side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.closet-side-head b{display:block;color:#965774;font-family:Georgia,serif;font-size:20px;font-weight:500}.closet-side-head small{font-size:10px;color:var(--muted)}.closet-count{font-size:10px;color:#a96e89;background:#fff1f6;padding:7px 9px;border-radius:20px}
+.category-chips{display:flex;gap:6px;overflow:auto;padding:0 0 10px}.category-chip{white-space:nowrap;border:1px solid var(--line);border-radius:20px;background:#fff8fb;color:#a2768b;font-size:10px;padding:7px 10px}.category-chip.active{background:#b96e8e;color:white;border-color:#b96e8e}
+.fitting-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;overflow:auto;padding:2px 3px 5px;align-content:start}
+.fitting-card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;text-align:center;cursor:pointer;padding:5px;min-width:0}.fitting-card:hover{border-color:#d58baa;background:#fff5f9}.fitting-card img{width:100%;height:92px;object-fit:contain;background:repeating-conic-gradient(#fff 0 25%,#faf3f6 0 50%) 50%/12px 12px;border-radius:8px}.fitting-card span{display:block;font-size:9px;color:#806575;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 1px 2px}
+@media(max-width:760px){.fitting-layout{grid-template-columns:1fr}.avatar-canvas{height:440px}.closet-side{max-height:510px}.fitting-items{grid-template-columns:repeat(3,minmax(0,1fr))}.fitting-panel{padding:13px}}
+
+
+.cutout-modal{max-width:820px;width:100%;max-height:92vh;overflow:auto}
+.cutout-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.cutout-tools .active{background:#b96e8e;color:white}
+.brush-label{display:flex;align-items:center;gap:8px;color:#9b7185;font-size:12px}
+.cutout-stage{max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:repeating-conic-gradient(#fff 0 25%,#f8eff3 0 50%) 50%/18px 18px;display:flex;justify-content:center;align-items:center;padding:8px;touch-action:none}
+#cutoutCanvas{max-width:100%;height:auto;touch-action:none;cursor:crosshair}
+#aiStatus{padding:8px 10px;background:#fff5f9;border:1px solid #f0d5e1;border-radius:10px}
+.avatar-face-photo{display:none!important}
+.style-select{border:1px solid var(--line);background:#fff8fb;color:#96617a;border-radius:11px;padding:10px;max-width:170px;font-size:12px}
+.trend-note{background:#fff6fa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#947487;font-size:11px;line-height:1.5;margin:0 0 14px}
+@media(max-width:700px){.section-head{align-items:flex-start;flex-direction:column}.section-head .actions{width:100%}.style-select{flex:1;max-width:none}.cutout-modal{padding:14px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">♡</div><div><h1>Closet Aslita</h1><div class="tagline">YOUR DIGITAL WARDROBE</div></div></div>
+ <div class="header-note">un armario hecho a tu manera ✿</div>
+</header>
+<section class="hero">
+ <div><h2>Tu ropa, tus reglas.</h2><p>Guarda tus prendas, organiza tu armario y empieza a crear combinaciones con tu propio estilo.</p></div>
+ <div class="hero-art">🎀</div>
+</section>
+<nav>
+ <button class="navbtn active" data-page="wardrobe">♡ Mi ropa</button>
+ <button class="navbtn" data-page="add">＋ Añadir prendas</button>
+ <button class="navbtn" data-page="profile">♡ Mi perfil</button>
+ <button class="navbtn" data-page="fitting">✧ Armar outfit</button>
+ <button class="navbtn" data-page="tryon">✨ Probador IA</button>
+ <button class="navbtn" data-page="looks">♡ Mis looks</button>
+ <button class="navbtn" data-page="settings">⚙ Configuración</button>
+</nav>
+
+<section id="page-wardrobe">
+ <div class="stats">
+  <div class="stat"><b id="countItems">0</b><span>Prendas guardadas</span></div>
+  <div class="stat"><b id="countCategories">0</b><span>Categorías utilizadas</span></div>
+  <div class="stat"><b id="countLooks">0</b><span>Looks guardados</span></div>
+ </div>
+ <div class="panel">
+  <div class="section-head"><div><h3>Mi colección</h3><div class="sub">Todas tus prendas en un solo lugar.</div></div><button class="btn" onclick="showPage('add')">＋ Añadir</button></div>
+  <div class="toolbar">
+   <input id="search" placeholder="Buscar una prenda..." aria-label="Buscar prendas">
+   <select id="filterCategory"><option value="">Todas las categorías</option></select>
+   <select id="sortItems"><option value="new">Más recientes</option><option value="az">Nombre A-Z</option></select>
+  </div>
+  <div class="grid" id="wardrobeGrid"><div class="empty"><div class="big">🧺</div>Tu armario está esperando sus primeras prendas.<br>Usa «Añadir prendas» para comenzar.</div></div>
+ </div>
+</section>
+
+<section id="page-add" class="hidden">
+ <div class="panel">
+  <div class="section-head"><div><h3>Añadir una prenda</h3><div class="sub">Una fotografía bonita y lista para tu armario.</div></div></div>
+  <div class="add-layout">
+   <div>
+    <label class="drop" for="fileInput" id="dropArea"><div><div style="font-size:42px">📷</div><b>Sube la fotografía de tu prenda</b><p class="sub">Toca aquí o arrastra una imagen.<br>JPG, PNG o WEBP.</p><span class="btn secondary">Elegir imagen</span></div><input type="file" id="fileInput" accept="image/*"></label>
+    <div class="help">Consejo: las fotos con la prenda separada y un fondo liso suelen dar mejores resultados al quitar el fondo.</div>
+   </div>
+   <div>
+    <div class="preview" id="preview"><div class="preview-placeholder">La vista previa aparecerá aquí ♡</div></div>
+    <div class="actions"><button class="btn secondary" id="openCutoutBtn" disabled>✂ Seleccionar la prenda</button><button class="btn ghost" id="resetBgBtn" disabled>Restaurar original</button></div>
+    <div id="bgMessage" class="help">Marca con el pincel las partes que quieres borrar. Puedes restaurar zonas si te equivocas. Así puedes conservar solo la prenda aunque la foto tenga una persona detrás.</div>
+    <div class="field full" style="margin-top:14px"><label for="backFileInput">Vista trasera (opcional)</label><input id="backFileInput" type="file" accept="image/*"><small class="help">Si tienes una foto de la parte trasera, añádela aquí. Se guardará dentro de la misma prenda.</small></div>
+   </div>
+  </div>
+  <div class="form-fields">
+   <div class="field"><label for="itemName">Nombre de la prenda</label><input id="itemName" placeholder="Ej. Blusa blanca"></div>
+   <div class="field"><label for="itemCategory">Categoría</label><select id="itemCategory"></select></div>
+   <div class="field"><label for="itemColor">Color principal</label><select id="itemColor"><option value="">Sin especificar</option><option>Negro</option><option>Blanco</option><option>Gris</option><option>Beige</option><option>Marrón</option><option>Rojo</option><option>Rosa</option><option>Morado</option><option>Azul</option><option>Verde</option><option>Amarillo</option><option>Naranja</option><option>Multicolor</option></select></div>
+   <div class="field"><label for="itemStyle">Estilo</label><select id="itemStyle"><option value="">Sin especificar</option><option>Coquette</option><option>Grunge</option><option>Dark feminine</option><option>Old money</option><option>Y2K</option><option>Streetwear</option><option>Vintage</option><option>Clean girl</option><option>Casual</option><option>Romantic</option><option>Versátil</option><option>Poetcore</option><option>Glamoratti</option><option>Khaki Coded</option><option>Cool Blue</option><option>Wilderkind</option><option>Sport-luxe</option><option>Vamp Romantic</option><option>Brooched</option><option>Laced Up</option></select></div>
+   <div class="field full"><label for="itemNotes">Notas (opcional)</label><input id="itemNotes" placeholder="Ej. Tiene flores bordadas, es de manga larga..."></div>
+  </div>
+  <div class="actions"><button class="btn" id="saveItemBtn" disabled>♡ Guardar en mi armario</button><button class="btn ghost" id="clearFormBtn">Limpiar</button></div>
+  <div class="notice">Tus prendas se guardan en este navegador, en este dispositivo. Exporta una copia desde Configuración antes de borrar los datos del navegador o cambiar de dispositivo.</div>
+ </div>
+</section>
+
+
+<section id="page-fitting" class="hidden">
+ <div class="panel fitting-panel">
+  <div class="section-head"><div><h3>Mi probador ♡</h3><div class="sub">Arma combinaciones con tu ropa; el resultado realista se genera en «Probador IA».</div></div><div class="actions"><select id="lookStyle" class="style-select"><option value="">Cualquier estilo</option><option>Coquette</option><option>Grunge</option><option>Dark feminine</option><option>Old money</option><option>Y2K</option><option>Streetwear</option><option>Vintage</option><option>Clean girl</option><option>Romantic</option><option>Poetcore</option><option>Glamoratti</option><option>Khaki Coded</option><option>Cool Blue</option><option>Wilderkind</option><option>Sport-luxe</option><option>Vamp Romantic</option><option>Brooched</option><option>Laced Up</option></select><button class="btn secondary" id="randomLookBtn">✧ Crear outfit</button></div></div>
+  <div class="trend-note" id="trendNote">Elige una estética para ver su inspiración y combinar tus propias prendas.</div>
+  <div class="fitting-layout">
+   <div class="avatar-stage">
+    <div class="avatar-topline"><span>VISTA PREVIA DE PRENDAS</span><span class="mini">Composición orientativa</span></div>
+    <div class="avatar-canvas" id="avatarCanvas">
+     <svg class="doll" viewBox="0 0 300 560" role="img" aria-label="Avatar de cuerpo completo">
+      <defs>
+       <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f2c8ad"/><stop offset="1" stop-color="#d99e82"/></linearGradient>
+       <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#573b35"/><stop offset="1" stop-color="#2d2022"/></linearGradient>
+      </defs>
+      <ellipse cx="150" cy="535" rx="76" ry="10" fill="#cda9b8" opacity=".25"/>
+      <path d="M121 374 L115 510 Q115 522 130 522 L145 522 L150 405 L155 522 L174 522 Q187 520 185 507 L178 374Z" fill="url(#skin)"/>
+      <path d="M112 510 Q128 505 145 516 L145 535 L103 535 Q99 526 112 510 M156 516 Q173 506 187 511 L198 535 L155 535Z" fill="#f8f2f0"/>
+      <path d="M111 175 Q90 186 86 240 L75 345 Q72 360 85 363 Q97 365 101 349 L127 250Z" fill="url(#skin)"/>
+      <path d="M189 175 Q210 186 214 240 L225 345 Q228 360 215 363 Q203 365 199 349 L173 250Z" fill="url(#skin)"/>
+      <path d="M112 162 Q150 145 188 162 L198 280 L185 390 L115 390 L102 280Z" fill="url(#skin)"/>
+      <path d="M111 73 Q104 29 151 25 Q202 28 194 91 L188 130 Q182 157 150 158 Q117 153 111 122Z" fill="url(#hair)"/>
+      <ellipse cx="150" cy="91" rx="39" ry="48" fill="url(#skin)"/>
+      <path d="M110 87 Q103 36 150 29 Q194 28 192 78 Q174 58 154 58 Q132 58 110 87Z" fill="url(#hair)"/>
+      <path d="M111 82 Q100 109 111 151 L124 133 L120 89 M189 80 Q202 110 189 151 L176 134 L181 88" fill="url(#hair)"/>
+      <ellipse cx="136" cy="94" rx="3" ry="4" fill="#513b38"/><ellipse cx="164" cy="94" rx="3" ry="4" fill="#513b38"/>
+      <path d="M143 116 Q150 121 157 116" fill="none" stroke="#a96768" stroke-width="2" stroke-linecap="round"/>
+      <path d="M131 81 Q137 77 142 81 M158 81 Q164 77 169 81" fill="none" stroke="#62433e" stroke-width="2" stroke-linecap="round"/>
+     </svg>
+     <div class="avatar-layer" id="layer-top"></div><div class="avatar-layer" id="layer-bottom"></div><div class="avatar-layer" id="layer-dress"></div>
+     <div class="avatar-layer" id="layer-shoes"></div><div class="avatar-layer" id="layer-legwear"></div><div class="avatar-layer" id="layer-accessory"></div>
+    </div>
+    <div class="avatar-tools"><button class="mini" id="clearOutfitBtn">Quitar prendas</button><button class="mini" id="saveLookBtn">♡ Guardar look</button></div>
+    <div class="avatar-tools" style="margin-top:9px"><label class="brush-label">Tamaño de prenda <input type="range" id="garmentScale" min="60" max="150" value="100"></label><button class="mini" id="resetGarmentPosition">Restablecer ajuste</button></div>
+    <div class="avatar-tip">Selecciona una prenda para vestir el avatar. Arrástrala para moverla y usa el control de tamaño para ajustarla.</div>
+   </div>
+   <div class="closet-side">
+    <div class="closet-side-head"><div><b>Mi armario</b><small>Elige qué quieres probarte</small></div><span class="closet-count" id="fittingCount">0 prendas</span></div>
+    <div class="category-chips" id="fittingCategories"></div>
+    <div class="fitting-items" id="fittingItems"><div class="empty">Añade prendas a tu armario para empezar ♡</div></div>
+   </div>
+  </div>
+  <div class="notice">Esta vista es solo una composición orientativa. Para verte usando tus prendas con IA, utiliza «Probador IA».</div>
+ </div>
+</section>
+
+<section id="page-looks" class="hidden">
+ <div class="panel">
+  <div class="section-head"><div><h3>Mis looks</h3><div class="sub">Aquí guardarás las imágenes generadas por el probador y tus combinaciones.</div></div></div>
+  <div id="looksGrid" class="grid"><div class="empty"><div class="big">♡</div>Todavía no tienes looks guardados.</div></div>
+ </div>
+</section>
+
+
+<section id="page-profile" class="hidden">
+ <div class="panel">
+  <div class="section-head"><div><h3>Mi perfil personal ♡</h3><div class="sub">Guarda tus fotos de referencia en este dispositivo.</div></div></div>
+  <div class="add-layout">
+   <div class="field"><label>Foto de cuerpo completo (con ropa normal)</label><input type="file" id="personPhotoInput" accept="image/*"><div class="preview" id="personPhotoPreview"><div class="preview-placeholder">Tu foto de cuerpo completo aparecerá aquí</div></div></div>
+   <div class="field"><label>Foto de rostro (referencia opcional)</label><input type="file" id="facePhotoInput" accept="image/*"><div class="preview" id="facePhotoPreview"><div class="preview-placeholder">Tu foto de rostro aparecerá aquí</div></div></div>
+  </div>
+  <div class="actions"><button class="btn" id="saveProfileBtn">Guardar mis fotos</button><button class="btn ghost" id="deleteProfileBtn">Eliminar fotos guardadas</button></div>
+  <p class="help">Para el probador, la foto de cuerpo completo es la imagen principal y debe mostrar tu cara y el atuendo que llevas puesto. La foto de rostro adicional queda guardada como referencia personal, pero este modelo no la combina por separado. Usa una foto cotidiana, completamente vestida y con buena iluminación.</p>
+ </div>
+</section>
+
+<section id="page-tryon" class="hidden">
+ <div class="panel">
+  <div class="section-head"><div><h3>Probador virtual con IA ✨</h3><div class="sub">Genera una imagen tuya usando prendas de tu propio armario.</div></div></div>
+  <div class="notice">La generación usa un servicio gratuito comunitario de Hugging Face. Para crear el resultado, tu foto y las prendas seleccionadas se enviarán a ese servicio. Puede haber espera, límites o interrupciones. No subas fotos privadas o sensibles.</div>
+  <div class="form-fields">
+   <div class="field"><label>Prenda superior</label><select id="tryTop"><option value="">Sin prenda superior</option></select></div>
+   <div class="field"><label>Prenda inferior</label><select id="tryBottom"><option value="">Sin prenda inferior</option></select></div>
+   <div class="field full"><label>Vestido o enterito (reemplaza superior e inferior)</label><select id="tryOnePiece"><option value="">No usar vestido/enterito</option></select></div>
+  </div>
+  <label style="display:flex;gap:9px;align-items:flex-start;margin-top:15px;font-size:12px;line-height:1.5;color:#8d687a"><input type="checkbox" id="tryonConsent" style="margin-top:2px"> Entiendo que las fotos seleccionadas se enviarán a Hugging Face para generar la imagen.</label>
+  <div class="actions"><button class="btn" id="generateTryonBtn">♡ Probar este outfit</button><button class="btn secondary" id="refreshTryonItems">Actualizar prendas</button></div>
+  <p class="help" id="tryonStatus" aria-live="polite">Primero guarda una foto de cuerpo completo en «Mi perfil» y añade prendas a tu armario.</p>
+  <div class="preview" id="tryonResult" style="min-height:300px;margin-top:14px"><div class="preview-placeholder">Tu resultado aparecerá aquí ♡</div></div>
+  <div class="actions"><button class="btn secondary" id="saveTryonResult" disabled>Guardar resultado en Mis looks</button><a class="btn ghost" href="https://huggingface.co/spaces/fashn-ai/fashn-vton-1.5" target="_blank" rel="noopener">Abrir demo original</a></div>
+  <p class="help">Este modelo prueba una prenda por ejecución y admite tops, bottoms y prendas de una pieza. Si eliges superior e inferior, se intentarán aplicar en secuencia; el segundo paso puede alterar algunos detalles del primero. Zapatos y accesorios no se generan con este modelo.</p>
+ </div>
+</section>
+
+<section id="page-settings" class="hidden">
+ <div class="panel">
+  <div class="section-head"><div><h3>Configuración</h3><div class="sub">Tus datos permanecen en este dispositivo.</div></div></div>
+  <p style="font-size:13px;line-height:1.6;color:#8d7481">Esta primera versión no necesita cuenta. Puedes exportar tus prendas y sus imágenes en un archivo de respaldo e importarlo más adelante.</p>
+  <div class="actions"><button class="btn" id="exportBtn">↓ Exportar mi armario</button><label class="btn secondary" for="importInput">↑ Importar respaldo</label><input class="hidden" type="file" id="importInput" accept="application/json"></div>
+  <div class="notice">Importar un respaldo agrega sus prendas a las que ya tienes. Si importas el mismo respaldo más de una vez, podrían aparecer duplicados.</div>
+  <div class="actions"><button class="btn danger" id="deleteAllBtn">Eliminar todas mis prendas</button></div>
+  <p class="help">El almacenamiento local puede tener límites según el navegador y el espacio disponible. Mantén una copia de seguridad.</p>
+ </div>
+</section>
+<div class="footer">Hecho con cariño para tu armario ♡ Closet Aslita</div>
+</div>
+
+<div class="modal-bg" id="cutoutModal">
+ <div class="modal cutout-modal">
+  <h3>Recorta tu prenda ✂</h3>
+  <p class="help">Primero puedes seleccionar la prenda con la IA haciendo clic sobre ella. Si falta o sobra alguna zona, usa «Incluir» o «Excluir» y vuelve a hacer clic. Después puedes retocar el resultado con los pinceles manuales.</p>
+  <div class="cutout-tools">
+   <button class="btn secondary" id="aiSelectTool">✧ Selección automática</button>
+   <button class="btn secondary" id="aiPositiveTool">＋ Incluir zona</button><button class="btn secondary" id="aiNegativeTool">− Excluir zona</button>
+   <button class="btn secondary active" id="eraseTool">Borrar manual</button><button class="btn secondary" id="restoreTool">Restaurar</button>
+   <label class="brush-label">Tamaño <input type="range" id="brushSize" min="6" max="70" value="24"></label>
+   <button class="btn ghost" id="undoCutout">Deshacer</button><button class="btn ghost" id="resetCutout">Reiniciar</button>
+  </div>
+  <div class="help" id="aiStatus" aria-live="polite">La selección automática carga gratis el modelo de Google la primera vez que la uses. Tu foto se procesa en este dispositivo.</div>
+  <div class="cutout-stage"><canvas id="cutoutCanvas"></canvas></div>
+  <div class="actions"><button class="btn" id="applyCutout">Usar este recorte</button><button class="btn ghost" id="cancelCutout">Cancelar</button></div>
+ </div>
+</div>
+<div class="modal-bg" id="editModal">
+ <div class="modal">
+  <h3>Editar prenda</h3>
+  <input type="hidden" id="editId">
+  <div class="field"><label>Nombre</label><input id="editName"></div>
+  <div class="field"><label>Categoría</label><select id="editCategory"></select></div>
+  <div class="field"><label>Color</label><select id="editColor"><option value="">Sin especificar</option><option>Negro</option><option>Blanco</option><option>Gris</option><option>Beige</option><option>Marrón</option><option>Rojo</option><option>Rosa</option><option>Morado</option><option>Azul</option><option>Verde</option><option>Amarillo</option><option>Naranja</option><option>Multicolor</option></select></div>
+  <div class="field"><label>Estilo</label><select id="editStyle"><option value="">Sin especificar</option><option>Coquette</option><option>Grunge</option><option>Dark feminine</option><option>Old money</option><option>Y2K</option><option>Streetwear</option><option>Vintage</option><option>Clean girl</option><option>Casual</option><option>Romantic</option><option>Versátil</option><option>Poetcore</option><option>Glamoratti</option><option>Khaki Coded</option><option>Cool Blue</option><option>Wilderkind</option><option>Sport-luxe</option><option>Vamp Romantic</option><option>Brooched</option><option>Laced Up</option></select></div>
+  <div class="field"><label>Notas</label><input id="editNotes"></div>
+  <div class="actions"><button class="btn" id="saveEditBtn">Guardar cambios</button><button class="btn ghost" onclick="closeEdit()">Cancelar</button></div>
+ </div>
+</div>
+<script>
+const DB_NAME='closet-aslita-db', DB_VERSION=1, STORE='garments';
+const categories=[
+ ['Poleras y tops','Poleras y tops'],['Camisas y blusas','Camisas y blusas'],['Sweaters y chalecos','Sweaters y chalecos'],['Chaquetas y abrigos','Chaquetas y abrigos'],['Pantalones','Pantalones'],['Shorts','Shorts'],['Faldas','Faldas'],['Vestidos y enteritos','Vestidos y enteritos'],['Zapatos y zapatillas','Zapatos y zapatillas'],['Botas','Botas'],['Calcetines y medias','Calcetines y medias'],['Polainas','Polainas'],['Accesorios para el pelo','Accesorios para el pelo'],['Collares y gargantillas','Collares y gargantillas'],['Pulseras','Pulseras'],['Anillos','Anillos'],['Aros','Aros'],['Carteras y bolsos','Carteras y bolsos'],['Cinturones','Cinturones'],['Otros accesorios','Otros accesorios']
+];
+let db, currentOriginal=null, currentProcessed=null, currentFileName='';
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE);}
+function allItems(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function putItem(item){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
+function deleteItem(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
+function fillCategories(){['itemCategory','editCategory','filterCategory'].forEach(id=>{const s=$(id);s.innerHTML=id==='filterCategory'?'<option value="">Todas las categorías</option>':'';categories.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;s.appendChild(o);});});}
+function showPage(name){document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));$('page-'+name).classList.remove('hidden');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='wardrobe')renderWardrobe();if(name==='looks')renderLooks();if(name==='tryon')refreshTryonGarments();}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});}
+function showPreview(src){$('preview').innerHTML='';const img=document.createElement('img');img.src=src;$('preview').appendChild(img);}
+$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Elige un archivo de imagen.');return;}if(f.size>12*1024*1024){alert('La imagen supera los 12 MB. Elige una imagen más pequeña.');return;}currentFileName=f.name;currentOriginal=await fileToDataURL(f);currentProcessed=currentOriginal;showPreview(currentOriginal);$('openCutoutBtn').disabled=false;$('resetBgBtn').disabled=false;$('saveItemBtn').disabled=false;if(!$('itemName').value)$('itemName').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]/g,' ');});
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+
+// Editor de recorte: selección interactiva con IA + retoque manual.
+let cutoutBase=null, cutoutMask=null, cutoutMode='erase', cutoutUndo=[], aiSegmenter=null, aiImage=null, aiStrokes=[], aiReady=false, aiLoadPromise=null;
+function drawCutoutComposite(){
+ if(!cutoutBase||!cutoutMask)return;
+ const c=$('cutoutCanvas'),ctx=c.getContext('2d');
+ ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(cutoutBase,0,0,c.width,c.height);
+ ctx.globalCompositeOperation='destination-in';ctx.drawImage(cutoutMask,0,0);ctx.globalCompositeOperation='source-over';
+}
+function snapshotCutout(){if(cutoutMask)cutoutUndo.push(cutoutMask.toDataURL());if(cutoutUndo.length>15)cutoutUndo.shift();}
+function setCutoutMode(mode){cutoutMode=mode;['aiSelectTool','aiPositiveTool','aiNegativeTool','eraseTool','restoreTool'].forEach(id=>$(id).classList.toggle('active',({aiSelectTool:'ai-positive',aiPositiveTool:'ai-positive',aiNegativeTool:'ai-negative',eraseTool:'erase',restoreTool:'restore'})[id]===mode));}
+async function openCutoutEditor(){
+ if(!currentOriginal)return;
+ const img=await loadImage(currentOriginal),max=1300,scale=Math.min(1,max/Math.max(img.width,img.height));
+ const w=Math.round(img.width*scale),h=Math.round(img.height*scale);
+ const base=document.createElement('canvas');base.width=w;base.height=h;base.getContext('2d').drawImage(img,0,0,w,h);cutoutBase=base;
+ const mask=document.createElement('canvas');mask.width=w;mask.height=h;const mctx=mask.getContext('2d');mctx.fillStyle='#fff';mctx.fillRect(0,0,w,h);cutoutMask=mask;cutoutUndo=[];aiStrokes=[];aiReady=false;aiImage=null;
+ const c=$('cutoutCanvas');c.width=w;c.height=h;drawCutoutComposite();$('aiStatus').textContent='Pulsa «Selección automática» y luego toca la prenda que quieres conservar.';$('cutoutModal').classList.add('show');setCutoutMode('erase');
+}
+$('openCutoutBtn').onclick=openCutoutEditor;
+$('eraseTool').onclick=()=>setCutoutMode('erase');$('restoreTool').onclick=()=>setCutoutMode('restore');
+$('aiSelectTool').onclick=()=>{setCutoutMode('ai-positive');ensureAiSegmenter();};
+$('aiPositiveTool').onclick=()=>{setCutoutMode('ai-positive');$('aiStatus').textContent='Toca otra parte de la prenda para incluirla.';};
+$('aiNegativeTool').onclick=()=>{setCutoutMode('ai-negative');$('aiStatus').textContent='Toca una zona que la IA incluyó por error para excluirla.';};
+async function ensureAiSegmenter(){
+ if(aiReady)return true;
+ if(aiLoadPromise)return aiLoadPromise;
+ aiLoadPromise=(async()=>{
+  $('aiStatus').textContent='Cargando el modelo gratuito de selección… La primera descarga puede tardar un poco.';
+  try{
+   if(!aiSegmenter){
+    const mp=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/+esm');
+    const vision=await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/wasm');
+    aiSegmenter=await mp.InteractiveSegmenter.createFromOptions(vision,{baseOptions:{modelAssetPath:'https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task',delegate:'CPU'}});
+   }
+   aiImage=await loadImage(cutoutBase.toDataURL('image/png'));aiSegmenter.setImage(aiImage);aiReady=true;
+   $('aiStatus').textContent='IA lista. Haz clic en el centro de la prenda. Puedes añadir puntos para mejorar la selección.';return true;
+  }catch(err){console.error(err);$('aiStatus').textContent='No se pudo cargar la IA. Revisa tu conexión e inténtalo otra vez; el recorte manual sigue funcionando.';return false;}
+  finally{aiLoadPromise=null;}
+ })();
+ return aiLoadPromise;
+}
+async function aiClick(e){
+ if(!await ensureAiSegmenter())return;
+ const c=$('cutoutCanvas'),rect=c.getBoundingClientRect();
+ const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)),y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));
+ snapshotCutout();aiStrokes.push({brushMode:cutoutMode==='ai-negative'?2:1,point:[{x,y}],isCompleted:true});
+ $('aiStatus').textContent='La IA está calculando el contorno…';
+ try{
+  const result=aiSegmenter.segment(aiStrokes),data=result.getAsFloat32Array(),mw=result.width,mh=result.height;
+  const maskCanvas=document.createElement('canvas');maskCanvas.width=mw;maskCanvas.height=mh;const mctx=maskCanvas.getContext('2d');
+  const pixels=mctx.createImageData(mw,mh);
+  for(let i=0;i<data.length;i++){const a=Math.max(0,Math.min(255,Math.round(data[i]*255)));const j=i*4;pixels.data[j]=255;pixels.data[j+1]=255;pixels.data[j+2]=255;pixels.data[j+3]=a;}
+  mctx.putImageData(pixels,0,0);const target=cutoutMask.getContext('2d');target.clearRect(0,0,cutoutMask.width,cutoutMask.height);target.drawImage(maskCanvas,0,0,cutoutMask.width,cutoutMask.height);drawCutoutComposite();
+  result.close();$('aiStatus').textContent='Selección aplicada. Añade puntos positivos o negativos si hace falta, o cambia a los pinceles manuales para corregir bordes.';
+ }catch(err){console.error(err);aiStrokes.pop();$('aiStatus').textContent='La selección falló en esta foto. Prueba con otro punto o usa el recorte manual.';}
+}
+function paintCutout(e){
+ if(!cutoutMask)return;const c=$('cutoutCanvas'),rect=c.getBoundingClientRect();
+ const x=(e.clientX-rect.left)*(c.width/rect.width),y=(e.clientY-rect.top)*(c.height/rect.height),radius=Number($('brushSize').value)/2;
+ const ctx=cutoutMask.getContext('2d');ctx.globalCompositeOperation=cutoutMode==='erase'?'destination-out':'source-over';ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over';drawCutoutComposite();
+}
+let painting=false;
+$('cutoutCanvas').addEventListener('pointerdown',async e=>{if(cutoutMode==='ai-positive'||cutoutMode==='ai-negative'){await aiClick(e);return;}painting=true;$('cutoutCanvas').setPointerCapture(e.pointerId);snapshotCutout();paintCutout(e);});
+$('cutoutCanvas').addEventListener('pointermove',e=>{if(painting)paintCutout(e);});$('cutoutCanvas').addEventListener('pointerup',()=>painting=false);$('cutoutCanvas').addEventListener('pointercancel',()=>painting=false);
+$('undoCutout').onclick=async()=>{const prev=cutoutUndo.pop();if(!prev)return;const im=await loadImage(prev),ctx=cutoutMask.getContext('2d');ctx.clearRect(0,0,cutoutMask.width,cutoutMask.height);ctx.drawImage(im,0,0);drawCutoutComposite();if(aiStrokes.length)aiStrokes.pop();};
+$('resetCutout').onclick=()=>{if(!cutoutMask)return;const ctx=cutoutMask.getContext('2d');ctx.clearRect(0,0,cutoutMask.width,cutoutMask.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,cutoutMask.width,cutoutMask.height);cutoutUndo=[];aiStrokes=[];drawCutoutComposite();};
+$('applyCutout').onclick=()=>{currentProcessed=$('cutoutCanvas').toDataURL('image/png');showPreview(currentProcessed);$('bgMessage').textContent='Recorte aplicado. Puedes volver a abrir el editor para corregirlo.';$('cutoutModal').classList.remove('show');};
+$('cancelCutout').onclick=()=>$('cutoutModal').classList.remove('show');
+$('resetBgBtn').addEventListener('click',()=>{if(!currentOriginal)return;currentProcessed=currentOriginal;showPreview(currentOriginal);$('bgMessage').textContent='Se restauró la fotografía original.';});
+$('saveItemBtn').addEventListener('click',async()=>{if(!currentProcessed)return;const name=$('itemName').value.trim()||'Prenda sin nombre';const backFile=$('backFileInput').files[0];let imageBack='';if(backFile){if(!backFile.type.startsWith('image/')){alert('La vista trasera debe ser una imagen.');return;}if(backFile.size>12*1024*1024){alert('La imagen trasera supera los 12 MB.');return;}imageBack=await fileToDataURL(backFile);}const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name,category:$('itemCategory').value,color:$('itemColor').value,style:$('itemStyle').value,notes:$('itemNotes').value.trim(),image:currentProcessed,imageBack,createdAt:Date.now()};try{await putItem(item);alert('¡Prenda guardada en tu armario! ♡');clearForm();showPage('wardrobe');}catch(e){alert('No se pudo guardar. Puede que el almacenamiento del navegador esté lleno. Exporta o elimina algunas imágenes e inténtalo de nuevo.');}});
+function clearForm(){currentOriginal=null;currentProcessed=null;currentFileName='';$('fileInput').value='';$('backFileInput').value='';$('itemName').value='';$('itemColor').value='';$('itemStyle').value='';$('itemNotes').value='';$('preview').innerHTML='<div class="preview-placeholder">La vista previa aparecerá aquí ♡</div>';$('openCutoutBtn').disabled=true;$('resetBgBtn').disabled=true;$('saveItemBtn').disabled=true;$('bgMessage').textContent='Marca manualmente las zonas que quieres borrar y conserva únicamente la prenda.';}
+$('clearFormBtn').addEventListener('click',clearForm);
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function renderWardrobe(){const items=await allItems();$('countItems').textContent=items.length;$('countLooks').textContent=JSON.parse(localStorage.getItem('closet-aslita-looks')||'[]').length;$('countCategories').textContent=new Set(items.map(x=>x.category)).size;const q=$('search').value.toLowerCase(),cat=$('filterCategory').value,sort=$('sortItems').value;let shown=items.filter(x=>(!cat||x.category===cat)&&(`${x.name} ${x.category} ${x.color} ${x.style}`.toLowerCase().includes(q)));shown.sort((a,b)=>sort==='az'?a.name.localeCompare(b.name):b.createdAt-a.createdAt);const grid=$('wardrobeGrid');grid.innerHTML='';if(!shown.length){grid.innerHTML='<div class="empty"><div class="big">🧺</div>No encontramos prendas con esos filtros.</div>';return;}shown.forEach(item=>{const card=document.createElement('article');card.className='item';card.innerHTML=`<div class="item-img"><img src="${item.image}" alt="${escapeHTML(item.name)}"></div><div class="item-info"><b title="${escapeHTML(item.name)}">${escapeHTML(item.name)}</b><small>${escapeHTML(item.category)}${item.color?' · '+escapeHTML(item.color):''}${item.imageBack?' · 2 vistas':''}</small><div class="item-actions"><button class="mini" data-edit="${item.id}">Editar</button><button class="mini" data-delete="${item.id}">Eliminar</button></div></div>`;grid.appendChild(card);});grid.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));grid.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{if(confirm('¿Eliminar esta prenda de tu armario?')){await deleteItem(b.dataset.delete);renderWardrobe();}});}
+$('search').addEventListener('input',renderWardrobe);$('filterCategory').addEventListener('change',renderWardrobe);$('sortItems').addEventListener('change',renderWardrobe);
+async function openEdit(id){const item=(await allItems()).find(x=>x.id===id);if(!item)return;$('editId').value=id;$('editName').value=item.name;$('editCategory').value=item.category;$('editColor').value=item.color||'';$('editStyle').value=item.style||'';$('editNotes').value=item.notes||'';$('editModal').classList.add('show');}
+function closeEdit(){$('editModal').classList.remove('show');}window.closeEdit=closeEdit;
+$('saveEditBtn').onclick=async()=>{const id=$('editId').value,item=(await allItems()).find(x=>x.id===id);if(!item)return;item.name=$('editName').value.trim()||'Prenda sin nombre';item.category=$('editCategory').value;item.color=$('editColor').value;item.style=$('editStyle').value;item.notes=$('editNotes').value.trim();await putItem(item);closeEdit();renderWardrobe();};
+async function renderLooks(){$('looksGrid').innerHTML='<div class="empty"><div class="big">♡</div>Tus imágenes generadas y conjuntos guardados aparecerán aquí.</div>';}
+$('exportBtn').onclick=async()=>{const items=await allItems();const blob=new Blob([JSON.stringify({app:'Closet Aslita',version:1,exportedAt:new Date().toISOString(),items},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='closet-aslita-respaldo.json';a.click();URL.revokeObjectURL(a.href);};
+$('importInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.items))throw new Error();for(const item of data.items){if(item.id&&item.image&&item.category)await putItem(item);}alert('Respaldo importado. ♡');renderWardrobe();}catch(err){alert('El archivo no parece ser un respaldo válido de Closet Aslita.');}e.target.value='';};
+$('deleteAllBtn').onclick=async()=>{if(!confirm('¿Seguro que quieres eliminar todas tus prendas? Esta acción no se puede deshacer. Exporta un respaldo antes si quieres conservarlas.'))return;const items=await allItems();for(const item of items)await deleteItem(item.id);renderWardrobe();};
+$('dropArea').addEventListener('dragover',e=>{e.preventDefault();$('dropArea').style.background='#ffedf4';});$('dropArea').addEventListener('dragleave',()=>{$('dropArea').style.background='';});$('dropArea').addEventListener('drop',e=>{e.preventDefault();$('dropArea').style.background='';const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){const dt=new DataTransfer();dt.items.add(f);$('fileInput').files=dt.files;$('fileInput').dispatchEvent(new Event('change'));}});
+(async()=>{try{db=await openDB();fillCategories();await renderWardrobe();}catch(e){alert('Tu navegador no permitió abrir el almacenamiento local. Prueba con Chrome actualizado.');}})();
+
+// Probador visual: selección de prendas, avatar por capas y guardado de looks.
+let fittingCategory='Todas', currentOutfit={};
+const outfitSlots={top:['Poleras y tops','Camisas y blusas','Sweaters y chalecos','Chaquetas y abrigos'],bottom:['Pantalones','Shorts','Faldas'],dress:['Vestidos y enteritos'],shoes:['Zapatos y zapatillas','Botas'],legwear:['Calcetines y medias','Polainas'],accessory:['Accesorios para el pelo','Collares y gargantillas','Pulseras','Anillos','Aros','Carteras y bolsos','Cinturones','Otros accesorios']};
+function slotFor(cat){for(const [slot,cats] of Object.entries(outfitSlots))if(cats.includes(cat))return slot;return 'accessory';}
+async function renderFitting(){
+ const items=await allItems();$('fittingCount').textContent=items.length+' prendas';
+ const cats=['Todas',...new Set(items.map(x=>x.category))];
+ $('fittingCategories').innerHTML='';
+ cats.forEach(cat=>{const b=document.createElement('button');b.className='category-chip'+(fittingCategory===cat?' active':'');b.textContent=cat;b.onclick=()=>{fittingCategory=cat;renderFitting();};$('fittingCategories').appendChild(b);});
+ const shown=fittingCategory==='Todas'?items:items.filter(x=>x.category===fittingCategory);
+ $('fittingItems').innerHTML='';
+ if(!shown.length){$('fittingItems').innerHTML='<div class="empty" style="grid-column:1/-1">No hay prendas en esta categoría todavía ♡</div>';return;}
+ shown.forEach(item=>{const c=document.createElement('button');c.className='fitting-card';c.innerHTML=`<img src="${item.image}" alt="${escapeHTML(item.name)}"><span>${escapeHTML(item.name)}${item.imageBack?' ↔':''}</span>`;c.onclick=()=>applyGarment(item);$('fittingItems').appendChild(c);});
+}
+function applyGarment(item){
+ const slot=slotFor(item.category);currentOutfit[slot]=item;
+ const layer=$('layer-'+slot);layer.innerHTML='';
+ const img=document.createElement('img');img.src=item.image;img.alt=item.name;img.title=item.name;
+ const defaults={top:{left:'31%',top:'29%',width:'38%',height:'28%'},bottom:{left:'32%',top:'52%',width:'36%',height:'38%'},dress:{left:'30%',top:'28%',width:'40%',height:'61%'},shoes:{left:'31%',top:'88%',width:'38%',height:'10%'},legwear:{left:'34%',top:'56%',width:'32%',height:'34%'},accessory:{left:'34%',top:'19%',width:'32%',height:'17%'}};
+ const d=defaults[slot];Object.assign(img.style,d);img.dataset.baseWidth=parseFloat(d.width);img.dataset.baseHeight=parseFloat(d.height);makeDraggable(img);layer.appendChild(img);$('garmentScale').value=100;$('garmentScale').oninput=()=>{const scale=Number($('garmentScale').value)/100;img.style.width=(Number(img.dataset.baseWidth)*scale)+'%';img.style.height=(Number(img.dataset.baseHeight)*scale)+'%';};$('resetGarmentPosition').onclick=()=>{Object.assign(img.style,d);$('garmentScale').value=100;};
+ if(slot==='dress'){delete currentOutfit.top;delete currentOutfit.bottom;$('layer-top').innerHTML='';$('layer-bottom').innerHTML='';}
+ if(slot==='top'||slot==='bottom'){delete currentOutfit.dress;$('layer-dress').innerHTML='';}
+}
+function makeDraggable(el){
+ let startX=0,startY=0,left=0,top=0,drag=false;
+ el.addEventListener('pointerdown',e=>{drag=true;el.setPointerCapture(e.pointerId);startX=e.clientX;startY=e.clientY;left=parseFloat(el.style.left)||0;top=parseFloat(el.style.top)||0;e.preventDefault();});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const box=$('avatarCanvas').getBoundingClientRect();el.style.left=(left+(e.clientX-startX)/box.width*100)+'%';el.style.top=(top+(e.clientY-startY)/box.height*100)+'%';});
+ el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointercancel',()=>drag=false);
+}
+$('clearOutfitBtn').onclick=()=>{currentOutfit={};['top','bottom','dress','shoes','legwear','accessory'].forEach(s=>$('layer-'+s).innerHTML='');};
+const styleGuides={
+'Coquette':'Lazos, encajes, tonos suaves, faldas y detalles delicados.',
+'Grunge':'Capas, cuadros, denim, prendas oscuras y siluetas relajadas.',
+'Dark feminine':'Negros, borgoñas, prendas estructuradas y accesorios intensos.',
+'Old money':'Prendas clásicas, líneas limpias y paleta neutra.',
+'Y2K':'Siluetas de los 2000, accesorios llamativos y mezclas juguetonas.',
+'Streetwear':'Prendas amplias, deportivas, capas y zapatillas.',
+'Vintage':'Texturas, cortes retro y combinaciones inspiradas en otras décadas.',
+'Clean girl':'Básicos sencillos, tonos neutros y accesorios discretos.',
+'Romantic':'Texturas suaves, estampados delicados y tonos cálidos.',
+'Poetcore':'Inspiración literaria: tejidos de punto, blazers vintage, pantalones clásicos y bolsos tipo satchel.',
+'Glamoratti':'Glamour maximalista, siluetas marcadas, cuellos altos y accesorios dorados contundentes.',
+'Khaki Coded':'Verdes oliva, caqui, bermudas, chalecos utilitarios y bolsillos.',
+'Cool Blue':'Azules fríos, tonos hielo y accesorios de acabado plateado.',
+'Wilderkind':'Detalles inspirados en naturaleza, mariposas, flores y motivos animales delicados.',
+'Sport-luxe':'Prendas deportivas combinadas con piezas pulidas, cortavientos y líneas limpias.',
+'Vamp Romantic':'Romanticismo oscuro, encajes, tonos profundos y accesorios dramáticos.',
+'Brooched':'Prendas clásicas con broches y accesorios de aire vintage.',
+'Laced Up':'Encajes, cordones y detalles delicados en prendas y calzado.'
+};
+$('lookStyle').onchange=()=>{$('trendNote').textContent=styleGuides[$('lookStyle').value]||'El generador combinará las prendas que tengas guardadas, sin limitarse a una estética.';};
+$('randomLookBtn').onclick=async()=>{
+ const items=await allItems();if(!items.length){alert('Primero añade algunas prendas a tu armario ♡');return;}
+ const style=$('lookStyle').value;let pool=style?items.filter(x=>x.style===style):items;
+ if(style&&pool.length===0){alert('Todavía no tienes prendas etiquetadas como '+style+'. Puedes etiquetar algunas al añadirlas o elegir «Cualquier estilo».');return;}
+ $('clearOutfitBtn').click();const chosen={};
+ const dresses=pool.filter(x=>x.category==='Vestidos y enteritos');
+ if(dresses.length&&Math.random()<.35){chosen.dress=dresses[Math.floor(Math.random()*dresses.length)];}
+ else{pool.forEach(item=>{const s=slotFor(item.category);if(s==='dress')return;if(!chosen[s]||Math.random()<.28)chosen[s]=item;});}
+ Object.values(chosen).forEach(applyGarment);
+};
+$('saveLookBtn').onclick=()=>{const slots=Object.values(currentOutfit);if(!slots.length){alert('Primero coloca algunas prendas en el avatar.');return;}const looks=JSON.parse(localStorage.getItem('closet-aslita-looks')||'[]');looks.unshift({id:Date.now(),date:new Date().toISOString(),items:slots.map(x=>({id:x.id,name:x.name,image:x.image,category:x.category}))});localStorage.setItem('closet-aslita-looks',JSON.stringify(looks));alert('¡Look guardado! ♡');renderLooks();};
+const oldRenderLooks=renderLooks;
+renderLooks=async function(){const looks=JSON.parse(localStorage.getItem('closet-aslita-looks')||'[]');$('countLooks').textContent=looks.length;const grid=$('looksGrid');grid.innerHTML='';if(!looks.length){grid.innerHTML='<div class="empty"><div class="big">♡</div>Todavía no tienes looks guardados. Prueba prendas en el probador y guarda tu primer conjunto.</div>';return;}looks.forEach((look,i)=>{const card=document.createElement('div');card.className='item';card.innerHTML=`<div class="item-img" style="display:flex;flex-wrap:wrap;gap:4px">${look.image?`<img style="width:100%;height:100%;object-fit:contain" src="${look.image}">`:look.items.map(x=>`<img style="width:42%;height:72px;object-fit:contain" src="${x.image}">`).join('')}</div><div class="item-info"><b>${look.generated?'Probador IA':'Look '+(looks.length-i)}</b><small>${look.items.length} prendas</small><div class="item-actions"><button class="mini" data-loadlook="${look.id}">Volver a vestir</button><button class="mini" data-deletelook="${look.id}">Eliminar</button></div></div>`;grid.appendChild(card);});grid.querySelectorAll('[data-loadlook]').forEach(b=>b.onclick=()=>{const look=looks.find(x=>String(x.id)===b.dataset.loadlook);$('clearOutfitBtn').click();look.items.forEach(item=>applyGarment(item));showPage('fitting');});grid.querySelectorAll('[data-deletelook]').forEach(b=>b.onclick=()=>{localStorage.setItem('closet-aslita-looks',JSON.stringify(looks.filter(x=>String(x.id)!==b.dataset.deletelook)));renderLooks();});};
+const oldShowPage=showPage;
+showPage=function(name){oldShowPage(name);if(name==='fitting')renderFitting();};
+
+
+// Perfil personal y probador IA (FASHN VTON 1.5 en Hugging Face ZeroGPU).
+let personPhotoData=null, facePhotoData=null, latestTryonData=null;
+function readImageFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+function showDataPreview(containerId,data){const box=$(containerId);box.innerHTML='';if(!data){box.innerHTML='<div class="preview-placeholder">Todavía no hay foto guardada</div>';return;}const img=document.createElement('img');img.src=data;box.appendChild(img);}
+function loadSavedProfile(){try{const p=JSON.parse(localStorage.getItem('closet-aslita-profile')||'{}');personPhotoData=p.person||null;facePhotoData=p.face||null;}catch(e){}showDataPreview('personPhotoPreview',personPhotoData);showDataPreview('facePhotoPreview',facePhotoData);}
+$('personPhotoInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Elige una imagen.');if(f.size>10*1024*1024)return alert('Elige una foto de menos de 10 MB.');personPhotoData=await readImageFile(f);showDataPreview('personPhotoPreview',personPhotoData);});
+$('facePhotoInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Elige una imagen.');if(f.size>10*1024*1024)return alert('Elige una foto de menos de 10 MB.');facePhotoData=await readImageFile(f);showDataPreview('facePhotoPreview',facePhotoData);});
+$('saveProfileBtn').onclick=()=>{if(!personPhotoData){alert('Añade primero una foto de cuerpo completo.');return;}localStorage.setItem('closet-aslita-profile',JSON.stringify({person:personPhotoData,face:facePhotoData,savedAt:new Date().toISOString()}));alert('Tus fotos de referencia quedaron guardadas en este dispositivo. ♡');};
+$('deleteProfileBtn').onclick=()=>{if(!confirm('¿Eliminar las fotos guardadas de tu perfil?'))return;localStorage.removeItem('closet-aslita-profile');personPhotoData=null;facePhotoData=null;showDataPreview('personPhotoPreview',null);showDataPreview('facePhotoPreview',null);};
+function tryonOptionsFor(items,selectId,groups){const sel=$(selectId),previous=sel.value;sel.innerHTML='<option value="">'+(selectId==='tryTop'?'Sin prenda superior':selectId==='tryBottom'?'Sin prenda inferior':'No usar vestido/enterito')+'</option>';items.filter(x=>groups.includes(x.category)).forEach(item=>{const o=document.createElement('option');o.value=String(item.id);o.textContent=item.name+' · '+item.category;sel.appendChild(o);});if([...sel.options].some(o=>o.value===previous))sel.value=previous;}
+async function refreshTryonGarments(){try{const items=await allItems();tryonOptionsFor(items,'tryTop',['Poleras y tops','Camisas y blusas','Sweaters y chalecos','Chaquetas y abrigos']);tryonOptionsFor(items,'tryBottom',['Pantalones','Shorts','Faldas']);tryonOptionsFor(items,'tryOnePiece',['Vestidos y enteritos']);}catch(e){$('tryonStatus').textContent='No pude leer tu armario. Vuelve a abrir la página.';}}
+$('refreshTryonItems').onclick=refreshTryonGarments;
+function dataUrlToFile(dataUrl,name){const [meta,b64]=dataUrl.split(',');const mime=(meta.match(/data:(.*?);base64/)||[])[1]||'image/png';const bin=atob(b64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new File([arr],name,{type:mime});}
+async function getFileFromGradio(value){if(value instanceof File)return value;if(value&&value.url){const res=await fetch(value.url);if(!res.ok)throw new Error('No se pudo recuperar la imagen generada.');return new File([await res.blob()],'resultado.png',{type:'image/png'});}if(value&&value.path){const res=await fetch('https://fashn-ai-fashn-vton-1-5.hf.space/file='+encodeURIComponent(value.path));if(!res.ok)throw new Error('No se pudo recuperar el resultado del modelo.');return new File([await res.blob()],'resultado.png',{type:'image/png'});}throw new Error('El servicio no devolvió una imagen reconocible.');}
+async function runTryonStep(client,personFile,garmentFile,category){const p=await client.upload(personFile);const g=await client.upload(garmentFile);const result=await client.predict('/try_on',{person_image:p,garment_image:g,category,garment_photo_type:'flat-lay',num_timesteps:30,guidance_scale:1.5,seed:42,segmentation_free:true});if(!result.data||!result.data[0])throw new Error('La IA no devolvió una imagen.');return await getFileFromGradio(result.data[0]);}
+$('generateTryonBtn').onclick=async()=>{
+ if(!$('tryonConsent').checked){alert('Marca la casilla para autorizar el envío de las imágenes al servicio externo.');return;}
+ if(!personPhotoData){alert('Primero guarda tu foto de cuerpo completo en Mi perfil.');return;}
+ const items=await allItems();const byId=id=>items.find(x=>String(x.id)===id);const dress=byId($('tryOnePiece').value),top=byId($('tryTop').value),bottom=byId($('tryBottom').value);const chosen=dress?[{item:dress,cat:'one-pieces'}]:[{item:top,cat:'tops'},{item:bottom,cat:'bottoms'}].filter(x=>x.item);
+ if(!chosen.length){alert('Selecciona al menos una prenda.');return;}
+ const btn=$('generateTryonBtn');btn.disabled=true;$('saveTryonResult').disabled=true;$('tryonResult').innerHTML='<div class="preview-placeholder">Preparando tu probador… ♡</div>';
+ try{
+  $('tryonStatus').textContent='Conectando con el modelo gratuito. La primera carga puede tardar y puede haber cola.';
+  const {Client}=await import('https://cdn.jsdelivr.net/npm/@gradio/client@1.17.1/dist/index.min.js');
+  const client=await Client.connect('fashn-ai/fashn-vton-1.5');
+  let personFile=dataUrlToFile(personPhotoData,'mi-foto.png');
+  for(let i=0;i<chosen.length;i++){
+   $('tryonStatus').textContent=`Generando prenda ${i+1} de ${chosen.length}. No cierres esta página…`;
+   const garmentFile=dataUrlToFile(chosen[i].item.image,'prenda-${i+1}.png');
+   personFile=await runTryonStep(client,personFile,garmentFile,chosen[i].cat);
+  }
+  const data=await readImageFile(personFile);latestTryonData=data;showDataPreview('tryonResult',data);$('saveTryonResult').disabled=false;$('tryonStatus').textContent='¡Tu imagen está lista! Puedes guardarla en Mis looks. ♡';
+ }catch(err){console.error(err);$('tryonResult').innerHTML='<div class="preview-placeholder">No se pudo generar esta vez. El servidor gratuito puede estar ocupado, dormido o haber alcanzado su límite. Prueba más tarde o abre la demo original.</div>';$('tryonStatus').textContent='Error del probador: '+(err&&err.message?err.message:'servicio no disponible');}
+ finally{btn.disabled=false;}
+};
+$('saveTryonResult').onclick=()=>{if(!latestTryonData)return;const looks=JSON.parse(localStorage.getItem('closet-aslita-looks')||'[]');saveGeneratedLook().then(chosen=>{looks.unshift({id:Date.now(),date:new Date().toISOString(),image:latestTryonData,items:chosen.map(x=>({id:x.id,name:x.name,image:x.image,category:x.category})),generated:true});localStorage.setItem('closet-aslita-looks',JSON.stringify(looks));alert('Imagen guardada en Mis looks. ♡');renderLooks();});};
+async function saveGeneratedLook(){const items=await allItems();const chosen=[$('tryOnePiece').value,$('tryTop').value,$('tryBottom').value].filter(Boolean).map(id=>items.find(x=>String(x.id)===id)).filter(Boolean);return chosen;}
+loadSavedProfile();
+
+</script>
+</body>
+</html>
